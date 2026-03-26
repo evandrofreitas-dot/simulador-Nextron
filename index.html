@@ -1,746 +1,805 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulador Grupo A – Nextron Energia</title>
-  <style>
-    :root {
-      --teal:        #2EC4A0;
-      --teal-dark:   #1A9980;
-      --teal-deep:   #0D5244;
-      --teal-light:  #E8FAF6;
-      --teal-pale:   #F0FBF8;
-      --bg:          #FFFFFF;
-      --card:        #F3F1EB;
-      --card2:       #F8F7F3;
-      --border:      #E8E6DF;
-      --text:        #1A1A2E;
-      --muted:       #6B7280;
-      --muted2:      #9CA3AF;
-      --danger:      #EF4444;
-      --yellow:      #F59E0B;
-      --radius:      16px;
-      --radius-lg:   24px;
-      --shadow:      0 2px 16px rgba(0,0,0,0.07);
-      --shadow-md:   0 4px 28px rgba(0,0,0,0.10);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.6;
-    }
-
-    /* ── NAV ────────────────────────────────────────────────── */
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 40px;
-      height: 68px;
-      border-bottom: 1px solid var(--border);
-      background: #fff;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .logo {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      line-height: 1;
-      text-decoration: none;
-    }
-
-    /* ── LOGO ───────────────────────────────────────────────── */
-    .logo-wordmark {
-      display: flex;
-      align-items: center;
-      gap: 0;
-      line-height: 1;
-    }
-
-    .logo-letters {
-      font-size: 28px;
-      font-weight: 900;
-      color: var(--teal);
-      letter-spacing: -1px;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-      line-height: 1;
-    }
-
-    .logo-bolt-o {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      background: var(--teal);
-      border-radius: 50%;
-      margin: 0 1px;
-      flex-shrink: 0;
-      position: relative;
-      top: 0px;
-    }
-
-    .logo-bolt-o svg {
-      width: 13px;
-      height: 15px;
-    }
-
-    .logo-energia {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--teal);
-      letter-spacing: 2px;
-      text-align: center;
-      margin-top: 3px;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-    }
-
-    .nav-badge {
-      background: var(--teal-light);
-      color: var(--teal-dark);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 16px;
-      border-radius: 30px;
-      letter-spacing: 0.2px;
-    }
-
-    /* ── HERO ───────────────────────────────────────────────── */
-    .hero {
-      background: #fff;
-      padding: 56px 40px 40px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Sparkle stars */
-    .sparkle {
-      position: absolute;
-      color: var(--teal);
-      font-size: 28px;
-      line-height: 1;
-      user-select: none;
-      pointer-events: none;
-    }
-    .sparkle-1 { top: 30px; left: 60px;  font-size: 22px; opacity: 0.7; }
-    .sparkle-2 { top: 20px; right: 80px; font-size: 36px; opacity: 0.9; }
-    .sparkle-3 { bottom: 20px; left: 120px; font-size: 18px; opacity: 0.5; }
-
-    .hero-tag {
-      display: inline-block;
-      background: var(--teal-light);
-      color: var(--teal-dark);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 16px;
-      border-radius: 30px;
-      margin-bottom: 20px;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      font-size: clamp(28px, 4.5vw, 42px);
-      font-weight: 900;
-      letter-spacing: -1px;
-      line-height: 1.1;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-
-    .hero h1 em {
-      font-style: normal;
-      color: var(--teal);
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 480px;
-      margin: 0 auto;
-      font-weight: 500;
-    }
-
-    /* ── MAIN ───────────────────────────────────────────────── */
-    main {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 32px 24px 80px;
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 820px) {
-      main { grid-template-columns: 1fr; }
-      nav { padding: 0 20px; }
-      .hero { padding: 40px 20px 32px; }
-    }
-
-    /* ── CARDS ──────────────────────────────────────────────── */
-    .card {
-      background: var(--card);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .card + .card { margin-top: 16px; }
-
-    .card-title {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--muted);
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .card-title .pip {
-      width: 8px; height: 8px;
-      background: var(--teal);
-      border-radius: 50%;
-    }
-
-    /* ── FORM ───────────────────────────────────────────────── */
-    .form-group { margin-bottom: 14px; }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .input-wrap { position: relative; }
-    .input-wrap input,
-    .select-wrap select {
-      width: 100%;
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      color: var(--text);
-      font-size: 14px;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-      font-weight: 600;
-      padding: 10px 44px 10px 14px;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      appearance: none;
-    }
-
-.input-wrap input:focus,
-    .select-wrap select:focus {
-      border-color: var(--teal);
-      box-shadow: 0 0 0 3px rgba(46,196,160,0.15);
-    }
-
-    .unit {
-      position: absolute;
-      right: 14px; top: 50%;
-      transform: translateY(-50%);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted2);
-      pointer-events: none;
-    }
-
-    .select-wrap { position: relative; }
-    .select-wrap::after {
-      content: '▾';
-      position: absolute;
-      right: 14px; top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      pointer-events: none;
-      font-size: 14px;
-    }
-
-    .select-wrap select { padding-right: 36px; }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 18px 0;
-    }
-
-    /* Switch */
-    .switch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .switch-info { flex: 1; }
-    .switch-label { font-size: 13px; font-weight: 700; color: var(--text); }
-    .switch-sub   { font-size: 11px; font-weight: 600; color: var(--muted2); }
-
-    .toggle { position: relative; width: 44px; height: 24px; flex-shrink: 0; margin-left: 12px; }
-    .toggle input { opacity: 0; width: 0; height: 0; }
-
-    .knob {
-      position: absolute; inset: 0;
-      background: var(--border);
-      border-radius: 24px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .knob::before {
-      content: '';
-      position: absolute;
-      width: 18px; height: 18px;
-      left: 3px; top: 3px;
-      background: #fff;
-      border-radius: 50%;
-      transition: transform 0.2s;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
-    }
-    input:checked + .knob { background: var(--teal); }
-    input:checked + .knob::before { transform: translateX(20px); }
-
-    /* ── RESULTS ────────────────────────────────────────────── */
-    .results { display: flex; flex-direction: column; gap: 16px; }
-
-    /* Main economy hero card */
-    .eco-card {
-      background: var(--teal-deep);
-      border-radius: var(--radius-lg);
-      padding: 36px 28px 32px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-    }
-
-    .eco-card::before {
-      content: '';
-      position: absolute;
-      width: 300px; height: 200px;
-      top: -60px; left: 50%;
-      transform: translateX(-50%);
-      background: radial-gradient(ellipse, rgba(46,196,160,0.3) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .eco-sparkle {
-      position: absolute;
-      font-size: 32px;
-      opacity: 0.4;
-    }
-    .eco-sparkle-1 { top: 16px; left: 20px; }
-    .eco-sparkle-2 { bottom: 16px; right: 20px; font-size: 20px; }
-
-    .eco-label {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--teal);
-      margin-bottom: 8px;
-    }
-
-    .eco-value {
-      font-size: 52px;
-      font-weight: 900;
-      color: #fff;
-      letter-spacing: -2px;
-      line-height: 1;
-      margin-bottom: 6px;
-      transition: all 0.3s;
-    }
-
-    .eco-sub {
-      font-size: 13px;
-      color: rgba(255,255,255,0.55);
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    .eco-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--teal);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 8px 18px;
-      border-radius: 30px;
-    }
-
-    /* Comparison */
-    .cmp-card {
-      background: var(--card);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .cmp-row { margin-bottom: 18px; }
-    .cmp-row:last-child { margin-bottom: 0; }
-
-    .cmp-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 8px;
-    }
-
-    .cmp-name  { font-size: 13px; font-weight: 700; color: var(--muted); }
-    .cmp-value { font-size: 16px; font-weight: 800; color: var(--text); }
-
-    .bar-track { height: 10px; background: var(--border); border-radius: 10px; overflow: hidden; }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 10px;
-      transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
-    }
-
-    .bar-sem { background: linear-gradient(90deg, #F87171, #EF4444); }
-    .bar-com { background: linear-gradient(90deg, var(--teal-dark), var(--teal)); }
-
-    /* Breakdown table */
-    .tbl-card {
-      background: var(--card);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-
-    thead th {
-      text-align: left;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 0 6px 10px;
-      border-bottom: 1.5px solid var(--border);
-    }
-    thead th:not(:first-child) { text-align: right; }
-
-    tbody td {
-      padding: 9px 6px;
-      border-bottom: 1px solid var(--border);
-      font-weight: 600;
-      color: var(--text);
-    }
-    tbody td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
-    tbody tr:last-child td { border-bottom: none; }
-
-    .tbl-total td {
-      font-weight: 900;
-      font-size: 14px;
-      border-top: 2px solid var(--border);
-      border-bottom: none !important;
-      padding-top: 12px;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 6px;
-      margin-left: 4px;
-      vertical-align: middle;
-    }
-
-    .tag-fp { background: #EFF6FF; color: #3B82F6; }
-    .tag-p  { background: #FFFBEB; color: #D97706; }
-
-    /* Projections */
-    .proj-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .proj-cell {
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 12px;
-      text-align: center;
-    }
-
-    .proj-period {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .proj-value {
-      font-size: 20px;
-      font-weight: 900;
-      color: var(--teal-dark);
-      letter-spacing: -0.5px;
-    }
-
-    /* Warning note */
-    .note {
-      background: #FFFBEB;
-      border: 1.5px solid #FDE68A;
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #92400E;
-      line-height: 1.5;
-    }
-
-
-/* Pulse animation on result update */
-    @keyframes pop {
-      0%   { transform: scale(1); }
-      40%  { transform: scale(1.05); }
-      100% { transform: scale(1); }
-    }
-    .pop { animation: pop 0.25s ease; }
-
-    /* ── FOOTER ─────────────────────────────────────────────── */
-    footer {
-      background: var(--teal-deep);
-      color: rgba(255,255,255,0.5);
-      text-align: center;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 20px 24px;
-    }
-    footer strong { color: var(--teal); }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Simulador MMGD · Nextron Energia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Poppins:wght@500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ── DESIGN SYSTEM TOKENS ─────────────────────────────── */
+:root {
+  /* Brand palette */
+  --brand:       #37E1C2;
+  --teal:        #22C1C1;
+  --teal-mid:    #188C8C;
+  --teal-dark:   #0F5757;
+  /* Semantic */
+  --success:     #3BD89B;
+  --error:       #F86060;
+  --warning:     #FFD55D;
+  /* Neutral */
+  --text:        #0F5757;
+  --body:        #313131;
+  --muted:       #6F9A9A;
+  --white:       #FCFCFC;
+  --page-bg:     #F7F5F2;
+  --divider:     #F2F2F2;
+  --accent-bg:   #DAEFEF;
+  --card-bg:     #FFFFFF;
+  --border:      #E4EDED;
+  /* Gradients */
+  --grad-primary: linear-gradient(135deg, #22C1C1 0%, #188C8C 100%);
+  --grad-secondary: linear-gradient(93deg, #188C8C 10.91%, #0F5757 86.43%);
+  /* Radius */
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  /* Shadow */
+  --shadow-xs: 0 1px 3px rgba(15,87,87,.06);
+  --shadow-sm: 0 2px 10px rgba(15,87,87,.08);
+  --shadow-md: 0 6px 24px rgba(15,87,87,.12);
+  --shadow-lg: 0 12px 48px rgba(15,87,87,.18);
+  /* Typography */
+  --font-head: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --t: .18s cubic-bezier(.4,0,.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--page-bg);
+  color: var(--body);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ─────────────────────────────────────────────────── */
+nav {
+  background: var(--teal-dark);
+  height: 64px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px rgba(15,87,87,.35);
+}
+
+/* ── LOGO ──────────────────────────────────────────────────
+   Comfortaa = fonte arredondada idêntica ao logo real.
+   "o" substituído por círculo teal com raio branco interno.
+   "energia" alinhado à DIREITA, abaixo — exatamente como o PNG.
+───────────────────────────────────────────────────────── */
+.logo {
+  text-decoration: none;
+  user-select: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end; /* "energia" fica à direita */
+  line-height: 1;
+  gap: 2px;
+}
+
+.logo-wordmark {
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.logo-word {
+  font-family: 'Comfortaa', 'Nunito', var(--font-head);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--brand);
+  letter-spacing: 0px;
+  line-height: 1;
+}
+
+/* O círculo teal com raio interno = o "o" do logo */
+.logo-o {
+  width: 31px;
+  height: 31px;
+  background: var(--brand);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0 0px;
+  position: relative;
+  top: 0px;
+}
+
+.logo-o svg {
+  width: 15px;
+  height: 17px;
+  display: block;
+}
+
+/* "energia" — menor, peso leve, alinhado à direita */
+.logo-tag {
+  font-family: 'Comfortaa', 'Nunito', var(--font-head);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brand);
+  letter-spacing: 0.5px;
+  line-height: 1;
+  opacity: .9;
+  margin-right: 2px;
+}
+
+.nav-badge {
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brand);
+  background: rgba(55,225,194,.1);
+  border: 1px solid rgba(55,225,194,.22);
+  padding: 5px 14px;
+  border-radius: 30px;
+  letter-spacing: .3px;
+}
+
+/* ── PAGE LAYOUT ────────────────────────────────────────── */
+.page {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 36px 24px 96px;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .page { grid-template-columns: 1fr; padding: 20px 16px 64px; }
+  nav { padding: 0 20px; }
+}
+
+/* ── SECTION LABEL ──────────────────────────────────────── */
+.sec-label {
+  font-family: var(--font-head);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Left border accent — signature Nextron card pattern */
+.sec-label::before {
+  content: '';
+  width: 3px;
+  height: 13px;
+  background: var(--teal);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── CARDS ───────────────────────────────────────────────── */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  padding: 22px 22px 20px;
+  box-shadow: var(--shadow-xs);
+}
+
+.card + .card { margin-top: 14px; }
+
+/* ── FORM FIELDS ─────────────────────────────────────────── */
+.field { margin-bottom: 11px; }
+.field:last-child { margin-bottom: 0; }
+
+.field label {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.input-box { position: relative; }
+
+.input-box input,
+.sel-box select {
+  width: 100%;
+  background: var(--page-bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 40px 10px 13px;
+  outline: none;
+  appearance: none;
+  transition: border-color var(--t), background var(--t), box-shadow var(--t);
+}
+
+.input-box input:focus,
+.sel-box select:focus {
+  border-color: var(--teal);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(34,193,193,.14);
+}
+
+.input-unit {
+  position: absolute;
+  right: 12px; top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-head);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.sel-box { position: relative; }
+.sel-box::after {
+  content: '▾';
+  position: absolute;
+  right: 12px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+  font-size: 12px;
+}
+.sel-box select { padding-right: 32px; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ── ADVANCED ACCORDION ─────────────────────────────────── */
+.adv-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-head);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  padding: 12px 0 4px;
+  width: 100%;
+  text-align: left;
+  transition: color var(--t);
+}
+.adv-btn:hover { color: var(--teal); }
+
+.adv-btn .arr {
+  width: 16px; height: 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px;
+  transition: transform var(--t);
+  flex-shrink: 0;
+}
+.adv-btn[aria-expanded="true"] .arr { transform: rotate(180deg); }
+
+.adv-panel { display: none; padding-top: 8px; }
+.adv-panel.open { display: block; }
+
+/* ── RESULTS ─────────────────────────────────────────────── */
+.results { display: flex; flex-direction: column; gap: 14px; }
+
+/* ── HERO ECONOMY CARD ───────────────────────────────────── */
+.eco-card {
+  background: var(--teal-dark);
+  border-radius: var(--r-lg);
+  padding: 36px 28px 30px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Radial glow */
+.eco-card::before {
+  content: '';
+  position: absolute;
+  width: 320px; height: 200px;
+  top: -80px; left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(34,193,193,.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Subtle brand gradient bar at top */
+.eco-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--grad-primary);
+}
+
+.eco-label {
+  font-family: var(--font-head);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.eco-amount {
+  font-family: var(--font-head);
+  font-size: 58px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -2.5px;
+  line-height: 1;
+  margin-bottom: 7px;
+}
+
+.eco-amount.neg { color: var(--error); }
+
+.eco-sub {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: rgba(252,252,252,.4);
+  margin-bottom: 22px;
+}
+
+.chips {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 13px;
+  border-radius: 20px;
+  background: rgba(55,225,194,.14);
+  border: 1px solid rgba(55,225,194,.28);
+  color: var(--brand);
+}
+
+.chip.primary {
+  background: var(--grad-primary);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(34,193,193,.35);
+}
+
+/* ── STATS ───────────────────────────────────────────────── */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 16px 14px;
+  text-align: center;
+  box-shadow: var(--shadow-xs);
+  /* Left border accent */
+  border-left: 4px solid var(--border);
+  transition: border-left-color var(--t);
+}
+
+.stat.sem { border-left-color: var(--error); }
+.stat.com { border-left-color: var(--success); }
+
+.stat-label {
+  font-family: var(--font-head);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.stat-val {
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -.3px;
+}
+
+.stat.sem .stat-val { color: #C05A1F; }
+.stat.com .stat-val { color: var(--teal-mid); }
+
+/* ── COMPARISON BARS ─────────────────────────────────────── */
+.cmp-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-xs);
+}
+
+.cmp-row { margin-bottom: 14px; }
+.cmp-row:last-child { margin-bottom: 0; }
+
+.cmp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.cmp-name {
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.cmp-val {
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.bar-bg { height: 7px; background: var(--divider); border-radius: 10px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 10px; transition: width .55s cubic-bezier(.4,0,.2,1); }
+.bar-sem { background: linear-gradient(90deg, #FB923C, #EF4444); }
+.bar-com { background: var(--grad-primary); }
+
+/* ── TABLE ───────────────────────────────────────────────── */
+.tbl-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-xs);
+  overflow-x: auto;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+
+thead th {
+  font-family: var(--font-head);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: var(--muted);
+  text-align: left;
+  padding: 0 6px 10px;
+  border-bottom: 1.5px solid var(--divider);
+}
+thead th:not(:first-child) { text-align: right; }
+
+tbody td {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--body);
+  padding: 9px 6px;
+  border-bottom: 1px solid var(--divider);
+}
+tbody td:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+
+.total-row td {
+  font-family: var(--font-head) !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  color: var(--text) !important;
+  border-top: 2px solid var(--divider);
+  border-bottom: none !important;
+  padding-top: 11px;
+}
+
+.badge {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 5px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.fp { background: #EFF6FF; color: #2563EB; }
+.pp { background: #FFF7ED; color: #C2410C; }
+
+/* ── PROJECTIONS ─────────────────────────────────────────── */
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+}
+
+.proj-cell {
+  background: var(--accent-bg);
+  border-radius: var(--r-md);
+  padding: 15px 10px;
+  text-align: center;
+}
+
+.proj-period {
+  font-family: var(--font-head);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: var(--teal-mid);
+  margin-bottom: 6px;
+}
+
+.proj-val {
+  font-family: var(--font-head);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--teal-dark);
+  letter-spacing: -.3px;
+}
+
+/* ── NOTE ────────────────────────────────────────────────── */
+.note {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  color: #92400E;
+  line-height: 1.6;
+}
+
+/* ── FOOTER ─────────────────────────────────────────────── */
+footer {
+  background: var(--teal-dark);
+  padding: 18px 24px;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  color: rgba(252,252,252,.35);
+}
+footer strong { color: var(--brand); font-weight: 600; }
+
+/* ── ANIMATION ───────────────────────────────────────────── */
+@keyframes pop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+.pop { animation: pop .2s ease; }
+</style>
 </head>
 <body>
 
-<!-- ── NAV ────────────────────────────────────────────────── -->
+<!-- NAV -->
 <nav>
   <a class="logo" href="#">
     <div class="logo-wordmark">
-      <span class="logo-letters">nextr</span>
-      <span class="logo-bolt-o">
-        <!-- lightning bolt SVG — branco sobre teal -->
-        <svg viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M7.2 1 L2.5 7.8 H5.8 L4.8 13 L9.5 6.2 H6.2 Z" fill="#0D5244"/>
+      <span class="logo-word">nextr</span>
+      <!--
+        O "o" do logo Nextron: círculo teal com raio branco interno.
+        Raio com forma de "Z" diagonal — idêntico ao logo oficial.
+      -->
+      <span class="logo-o">
+        <!--
+          Raio idêntico ao logo oficial: diagonal, com cabeça larga
+          e ponta estreita, levemente inclinado da direita p/ esquerda
+        -->
+        <svg viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M11 1.5L4 10.5H8.5L5 18.5L14 9.5H9.5L11 1.5Z"
+                fill="white" opacity="0.92"/>
         </svg>
       </span>
-      <span class="logo-letters">n</span>
+      <span class="logo-word">n</span>
     </div>
-    <div class="logo-energia">energia</div>
+    <span class="logo-tag">energia</span>
   </a>
-  <span class="nav-badge">Simulador · Grupo A</span>
+  <span class="nav-badge">MMGD · Grupo A</span>
 </nav>
 
-<!-- ── HERO ──────────────────────────────────────────────── -->
-<div class="hero">
-  <div class="sparkle sparkle-1">✦</div>
-  <div class="sparkle sparkle-2">✦</div>
-  <div class="sparkle sparkle-3">✦</div>
+<!-- MAIN -->
+<div class="page">
 
-  <div class="hero-tag">MMGD · Média Tensão</div>
-  <h1>Simule a economia do<br/>seu cliente <em>agora.</em></h1>
-  <p>Preencha o perfil de consumo e veja o desconto estimado com a Nextron em tempo real.</p>
-</div>
-
-<!-- ── MAIN ──────────────────────────────────────────────── -->
-<main>
-
-  <!-- INPUTS -->
+  <!-- LEFT COL: INPUTS -->
   <div>
-    <div class="card">
-      <div class="card-title"><span class="pip"></span>Dados do Cliente</div>
 
-      <div class="form-group">
+    <!-- Perfil de Consumo -->
+    <div class="card">
+      <div class="sec-label">Perfil de Consumo</div>
+
+      <div class="field">
         <label>Distribuidora / Subgrupo</label>
-        <div class="select-wrap">
+        <div class="sel-box">
           <select id="grupo">
             <option value="A3V">CELESC · A3 Verde</option>
             <option value="A3A">CELESC · A3 Azul</option>
+            <option value="A4V">CELESC · A4 Verde</option>
+            <option value="A4A">CELESC · A4 Azul</option>
           </select>
         </div>
       </div>
 
-      <div class="form-row">
-        <div class="form-group">
+      <div class="field-row">
+        <div class="field">
           <label>Consumo Fora Ponta</label>
-          <div class="input-wrap">
-            <input type="number" id="kwh_fp" value="20000" min="0" />
-            <span class="unit">kWh</span>
+          <div class="input-box">
+            <input type="number" id="kwh_fp" value="20000" min="0"/>
+            <span class="input-unit">kWh</span>
           </div>
         </div>
-        <div class="form-group">
+        <div class="field">
           <label>Consumo Ponta</label>
-          <div class="input-wrap">
-            <input type="number" id="kwh_p" value="5000" min="0" />
-            <span class="unit">kWh</span>
+          <div class="input-box">
+            <input type="number" id="kwh_p" value="5000" min="0"/>
+            <span class="input-unit">kWh</span>
           </div>
         </div>
       </div>
 
-      <div class="form-row">
-        <div class="form-group">
-          <label>Demanda</label>
-          <div class="input-wrap">
-            <input type="number" id="demanda" value="2000" min="0" />
-            <span class="unit">R$</span>
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Outros custos</label>
-          <div class="input-wrap">
-            <input type="number" id="outros" value="200" min="0" />
-            <span class="unit">R$</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Cobertura de geração</label>
-        <div class="input-wrap">
-          <input type="number" id="cobertura" value="100" min="1" max="100" step="1" />
-          <span class="unit">%</span>
+      <div class="field">
+        <label>Demanda contratada</label>
+        <div class="input-box">
+          <input type="number" id="demanda" value="2000" min="0"/>
+          <span class="input-unit">R$</span>
         </div>
       </div>
     </div>
 
+    <!-- Condições Nextron -->
     <div class="card">
-      <div class="card-title"><span class="pip"></span>Condições Nextron</div>
+      <div class="sec-label">Condições Nextron</div>
 
-      <div class="form-row">
-        <div class="form-group">
+      <div class="field">
+        <label>Modalidade de Compensação</label>
+        <div class="sel-box">
+          <select id="modalidade">
+            <option value="ACR">ACR — Auto Consumo Remoto</option>
+            <option value="GC">GC — Geração Compartilhada</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
           <label>Desconto Fora Ponta</label>
-          <div class="input-wrap">
-            <input type="number" id="desc_fp" value="10" min="0" max="100" step="0.1" />
-            <span class="unit">%</span>
+          <div class="input-box">
+            <input type="number" id="desc_fp" value="10" min="0" max="100" step="0.1"/>
+            <span class="input-unit">%</span>
           </div>
         </div>
-        <div class="form-group">
+        <div class="field">
           <label>Desconto Ponta</label>
-          <div class="input-wrap">
-            <input type="number" id="desc_p" value="15" min="0" max="100" step="0.1" />
-            <span class="unit">%</span>
+          <div class="input-box">
+            <input type="number" id="desc_p" value="15" min="0" max="100" step="0.1"/>
+            <span class="input-unit">%</span>
           </div>
         </div>
       </div>
 
-      <div class="divider"></div>
-      <div class="card-title" style="margin-bottom:14px"><span class="pip"></span>Impostos & Bandeira</div>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label>ICMS</label>
-          <div class="input-wrap">
-            <input type="number" id="icms" value="17" min="0" max="100" step="0.01" />
-            <span class="unit">%</span>
+      <!-- Advanced accordion -->
+      <button class="adv-btn" onclick="toggleAdv(this)" aria-expanded="false">
+        <span class="arr">▾</span>
+        Parâmetros avançados
+      </button>
+      <div class="adv-panel" id="adv-panel">
+        <div class="field-row" style="margin-top:4px">
+          <div class="field">
+            <label>ICMS</label>
+            <div class="input-box">
+              <input type="number" id="icms" value="17" min="0" max="100" step="0.01"/>
+              <span class="input-unit">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>PIS/COFINS</label>
+            <div class="input-box">
+              <input type="number" id="pis" value="4.5722" min="0" max="100" step="0.0001"/>
+              <span class="input-unit">%</span>
+            </div>
           </div>
         </div>
-        <div class="form-group">
-          <label>PIS/COFINS</label>
-          <div class="input-wrap">
-            <input type="number" id="pis" value="2.16" min="0" max="100" step="0.0001" />
-            <span class="unit">%</span>
+        <div class="field">
+          <label>Bandeira tarifária</label>
+          <div class="input-box">
+            <input type="number" id="bandeira" value="0" min="0" step="0.001"/>
+            <span class="input-unit">R$/kWh</span>
           </div>
         </div>
-      </div>
-
-      <div class="form-group">
-        <label>Bandeira tarifária</label>
-        <div class="input-wrap">
-          <input type="number" id="bandeira" value="0" min="0" step="0.001" placeholder="0,000" />
-          <span class="unit">R$/kWh</span>
-        </div>
-      </div>
-
-      <div class="switch-row">
-        <div class="switch-info">
-          <div class="switch-label">Compensa impostos?</div>
-          <div class="switch-sub">Distribuidora inclui ICMS/PIS no crédito</div>
-        </div>
-        <label class="toggle">
-          <input type="checkbox" id="comp_imp" />
-          <span class="knob"></span>
-        </label>
       </div>
     </div>
+
   </div>
 
-  <!-- RESULTS -->
+  <!-- RIGHT COL: RESULTS -->
   <div class="results">
 
-    <!-- Economy hero -->
+    <!-- Hero card -->
     <div class="eco-card">
-      <div class="eco-sparkle eco-sparkle-1">✦</div>
-      <div class="eco-sparkle eco-sparkle-2">✦</div>
-      <div class="eco-label">⚡ Desconto estimado ao cliente</div>
-      <div class="eco-value" id="eco-value">R$ –</div>
-      <div class="eco-sub">economia bruta mensal estimada</div>
-      <div class="eco-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <span id="eco-kwh">– R$/kWh</span>
-        &nbsp;·&nbsp;
-        <span id="eco-pct">–%</span> de redução
+      <div class="eco-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#22C1C1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Desconto estimado ao cliente
+      </div>
+      <div class="eco-amount" id="eco-amount">R$ –</div>
+      <div class="eco-sub">economia bruta mensal</div>
+      <div class="chips">
+        <span class="chip primary" id="eco-pct">– % de redução</span>
+        <span class="chip" id="eco-kwh">– R$/kWh</span>
       </div>
     </div>
 
-    <!-- Comparison bars -->
+    <!-- Sem / Com -->
+    <div class="stats-row">
+      <div class="stat sem">
+        <div class="stat-label">Sem Nextron</div>
+        <div class="stat-val" id="val-sem">–</div>
+      </div>
+      <div class="stat com">
+        <div class="stat-label">Com Nextron</div>
+        <div class="stat-val" id="val-com">–</div>
+      </div>
+    </div>
+
+    <!-- Comparison -->
     <div class="cmp-card">
-      <div class="card-title"><span class="pip"></span>Comparativo de Custo</div>
+      <div class="sec-label">Comparativo mensal</div>
       <div class="cmp-row">
-        <div class="cmp-header">
-          <span class="cmp-name">Sem Nextron (custo atual)</span>
-          <span class="cmp-value" id="val-sem">–</span>
+        <div class="cmp-top">
+          <span class="cmp-name">Sem Nextron</span>
+          <span class="cmp-val" id="bar-sem-val">–</span>
         </div>
-        <div class="bar-track"><div class="bar-fill bar-sem" id="bar-sem" style="width:100%"></div></div>
+        <div class="bar-bg"><div class="bar-fill bar-sem" id="bar-sem" style="width:100%"></div></div>
       </div>
       <div class="cmp-row">
-        <div class="cmp-header">
+        <div class="cmp-top">
           <span class="cmp-name">Com Nextron</span>
-          <span class="cmp-value" id="val-com">–</span>
+          <span class="cmp-val" id="bar-com-val">–</span>
         </div>
-        <div class="bar-track"><div class="bar-fill bar-com" id="bar-com" style="width:0%"></div></div>
+        <div class="bar-bg"><div class="bar-fill bar-com" id="bar-com" style="width:0%"></div></div>
       </div>
     </div>
 
-    <!-- Breakdown table -->
+    <!-- Breakdown -->
     <div class="tbl-card">
-      <div class="card-title"><span class="pip"></span>Detalhamento por Componente</div>
+      <div class="sec-label">Detalhamento</div>
       <table>
         <thead>
           <tr>
             <th>Componente</th>
             <th>Sem Nextron</th>
             <th>Com Nextron</th>
-            <th style="color:var(--teal-dark)">Desconto</th>
+            <th>Desconto</th>
           </tr>
         </thead>
         <tbody id="tbl-body"></tbody>
@@ -749,177 +808,181 @@
 
     <!-- Projections -->
     <div class="cmp-card">
-      <div class="card-title"><span class="pip"></span>Projeção de Economia</div>
+      <div class="sec-label">Projeção de economia</div>
       <div class="proj-grid">
         <div class="proj-cell">
           <div class="proj-period">Mensal</div>
-          <div class="proj-value" id="proj-m">–</div>
+          <div class="proj-val" id="proj-m">–</div>
         </div>
         <div class="proj-cell">
           <div class="proj-period">Semestral</div>
-          <div class="proj-value" id="proj-s">–</div>
+          <div class="proj-val" id="proj-s">–</div>
         </div>
         <div class="proj-cell">
           <div class="proj-period">Anual</div>
-          <div class="proj-value" id="proj-a">–</div>
+          <div class="proj-val" id="proj-a">–</div>
         </div>
       </div>
     </div>
 
     <!-- Note -->
     <div class="note">
-      ⚠️ <strong>Simulação estimada.</strong> Valores baseados nas tarifas CELESC vigentes. Demanda contratada não é compensada pela geração distribuída. Bandeira tarifária sujeita a alteração mensal pela ANEEL.
+      ⚠️ <strong>Simulação estimada.</strong> Valores baseados nas tarifas CELESC vigentes (ANEEL). Demanda contratada não é compensada pela geração distribuída. Bandeira tarifária sujeita a alteração mensal.
     </div>
 
   </div>
-</main>
+</div>
 
 <footer>
-  Nextron Energia &nbsp;·&nbsp; <strong>nextronenergia.com.br</strong> &nbsp;·&nbsp; Simulação estimada com base nas tarifas CELESC vigentes
+  Nextron Energia &nbsp;·&nbsp; <strong>nextronenergia.com.br</strong> &nbsp;·&nbsp; Simulador MMGD Grupo A
 </footer>
 
 <script>
-  const TARIFAS = {
-    A3V: { tusd_fp: 106.86, tusd_p: 998.00, te_fp: 286.47, te_p: 456.91 },
-    A3A: { tusd_fp: 106.86, tusd_p: 106.86, te_fp: 286.47, te_p: 456.91 },
-  };
+const TARIFAS = {
+  A3V: { tusd_fp:106.86, tusd_p:998.00, te_fp:286.47, te_p:456.91 },
+  A3A: { tusd_fp:106.86, tusd_p:106.86, te_fp:286.47, te_p:456.91 },
+  A4V: { tusd_fp:106.86, tusd_p:998.00, te_fp:286.47, te_p:456.91 },
+  A4A: { tusd_fp:106.86, tusd_p:106.86, te_fp:286.47, te_p:456.91 },
+};
 
-  const R2 = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const fmtR = v => isNaN(v) ? '–' : 'R$ ' + R2(Math.abs(v));
-  const fmtS = v => isNaN(v) ? '–' : 'R$ ' + R2(v);
+/*
+  Tabela de flags de compensação de impostos por modalidade.
+  ACR: TUSD compensa apenas ICMS (pis_flag=1, icms_flag=0)
+       TE   compensa ICMS + PIS (pis_flag=1, icms_flag=1)
+  GC : sem compensação — crédito na tarifa base (todos flags=0)
 
-  function calc() {
-    const grupo    = document.getElementById('grupo').value;
-    const kwh_fp   = +document.getElementById('kwh_fp').value    || 0;
-    const kwh_p    = +document.getElementById('kwh_p').value     || 0;
-    const demanda  = +document.getElementById('demanda').value   || 0;
-    const outros   = +document.getElementById('outros').value    || 0;
-    const cob      = Math.min(Math.max(+document.getElementById('cobertura').value || 100, 0), 100) / 100;
-    const desc_fp  = (+document.getElementById('desc_fp').value  || 0) / 100;
-    const desc_p   = (+document.getElementById('desc_p').value   || 0) / 100;
-    const icms     = (+document.getElementById('icms').value     || 0) / 100;
-    const pis      = (+document.getElementById('pis').value      || 0) / 100;
-    const bandeira = +document.getElementById('bandeira').value  || 0;
-    const comp_imp = document.getElementById('comp_imp').checked;
+  Fórmula: comp_tariff = base / (1 - icms×pis_flag) / (1 - pis×icms_flag)
+  (os nomes de flag seguem a nomenclatura da planilha ANEEL)
+*/
+const COMP_FLAGS = {
+  ACR: {
+    pis_flag:  { tusd_fp:1, tusd_p:1, te_fp:1, te_p:1 },
+    icms_flag: { tusd_fp:0, tusd_p:0, te_fp:1, te_p:1 },
+  },
+  GC: {
+    pis_flag:  { tusd_fp:0, tusd_p:0, te_fp:0, te_p:0 },
+    icms_flag: { tusd_fp:0, tusd_p:0, te_fp:0, te_p:0 },
+  },
+};
 
-    const t = TARIFAS[grupo];
-    const kwh_total = kwh_fp + kwh_p;
+const n  = id => +document.getElementById(id).value || 0;
+const R2 = v  => v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fR = v  => isNaN(v) ? '–' : 'R$ '+R2(Math.abs(v));
+const fS = v  => isNaN(v) ? '–' : 'R$ '+R2(v);
+const gc = `color:#188C8C;font-family:'Poppins',sans-serif;font-weight:700`;
 
-    const tuf = t.tusd_fp / 1000, tup = t.tusd_p / 1000;
-    const tef = t.te_fp   / 1000, tep = t.te_p   / 1000;
+function calc() {
+  const gr    = document.getElementById('grupo').value;
+  const modal = document.getElementById('modalidade').value; // 'ACR' | 'GC'
+  const kfp   = n('kwh_fp'), kp = n('kwh_p');
+  const dem   = n('demanda');
+  const dfp   = n('desc_fp')/100, dp = n('desc_p')/100;
+  const icms  = n('icms')/100, pis = n('pis')/100;
+  const band  = n('bandeira');
+  const t     = TARIFAS[gr];
+  const fl    = COMP_FLAGS[modal];
 
-    const g = v => v / (1 - icms) / (1 - pis);
+  const tuf=t.tusd_fp/1000, tup=t.tusd_p/1000;
+  const tef=t.te_fp/1000,   tep=t.te_p/1000;
 
-    const tuf_g = g(tuf), tup_g = g(tup);
-    const tef_g = g(tef), tep_g = g(tep);
-    const band_g = g(bandeira);
+  /* Tarifa cheia (gross-up total) — sempre usada no "Sem Nextron" */
+  const g = v => v/(1-icms)/(1-pis);
+  const tufG=g(tuf), tupG=g(tup), tefG=g(tef), tepG=g(tep), bgG=g(band);
 
-    const imp_uf = tuf_g - tuf, imp_up = tup_g - tup;
-    const imp_ef = tef_g - tef, imp_ep = tep_g - tep;
+  /* Tarifa compensada por componente:
+     comp = base / (1 - icms×pis_flag) / (1 - pis×icms_flag)
+     Na ACR: TUSD compensa só ICMS; TE compensa ICMS+PIS.
+     Na GC : todos flags=0 → comp = base (sem gross-up). */
+  const cmp = (base, pf, cf) => base / (1 - icms*pf) / (1 - pis*cf);
+  const ctuf = cmp(tuf, fl.pis_flag.tusd_fp, fl.icms_flag.tusd_fp);
+  const ctup = cmp(tup, fl.pis_flag.tusd_p,  fl.icms_flag.tusd_p);
+  const ctef = cmp(tef, fl.pis_flag.te_fp,   fl.icms_flag.te_fp);
+  const ctep = cmp(tep, fl.pis_flag.te_p,    fl.icms_flag.te_p);
 
-    // Compensação com cobertura parcial
-    const ckwh_fp = kwh_fp * cob, ckwh_p = kwh_p * cob;
+  /* Sem Nextron */
+  const sufp=kfp*tufG, sup=kp*tupG;
+  const sefp=kfp*(tefG+bgG), sep=kp*(tepG+bgG);
+  const sem=sufp+sup+sefp+sep+dem;
 
-    const comp_uf = comp_imp ? tuf_g : tuf;
-    const comp_up = comp_imp ? tup_g : tup;
-    const comp_ef = comp_imp ? tef_g : tef;
-    const comp_ep = comp_imp ? tep_g : tep;
+  /* Economia = kWh × tarifa_compensada × desc */
+  const eufp=kfp*ctuf*dfp, eup=kp*ctup*dp;
+  const eefp=kfp*ctef*dfp, eep=kp*ctep*dp;
+  const eco=eufp+eup+eefp+eep;
 
-    // Sem Nextron
-    const sem_uf = kwh_fp * tuf_g;
-    const sem_up = kwh_p  * tup_g;
-    const sem_ef = kwh_fp * (tef_g + band_g);
-    const sem_ep = kwh_p  * (tep_g + band_g);
-    const sem_tot = sem_uf + sem_up + sem_ef + sem_ep + demanda + outros;
+  const com=sem-eco;
+  const sem_energia=sem-dem; /* base para % de redução: exclui demanda */
+  const pct=sem_energia>0?eco/sem_energia*100:0;
+  const ekwh=(kfp+kp)>0?eco/(kfp+kp):0;
 
-    // Com Nextron
-    const px_uf = ckwh_fp * comp_uf * (1 - desc_fp);
-    const px_up = ckwh_p  * comp_up * (1 - desc_p);
-    const px_ef = ckwh_fp * comp_ef * (1 - desc_fp);
-    const px_ep = ckwh_p  * comp_ep * (1 - desc_p);
+  /* Com Nextron por componente */
+  const cufp=sufp-eufp, cup=sup-eup;
+  const cefp=sefp-eefp, cep=sep-eep;
 
-    // Parcela não compensada
-    const nc_uf = comp_imp ? (kwh_fp-ckwh_fp)*tuf_g : (kwh_fp-ckwh_fp)*tuf_g + ckwh_fp*imp_uf;
-    const nc_up = comp_imp ? (kwh_p -ckwh_p )*tup_g : (kwh_p -ckwh_p )*tup_g + ckwh_p *imp_up;
-    const nc_ef = comp_imp ? (kwh_fp-ckwh_fp)*(tef_g+band_g) : (kwh_fp-ckwh_fp)*(tef_g+band_g) + ckwh_fp*imp_ef;
-    const nc_ep = comp_imp ? (kwh_p -ckwh_p )*(tep_g+band_g) : (kwh_p -ckwh_p )*(tep_g+band_g) + ckwh_p *imp_ep;
+  /* ── UI updates */
+  const el=document.getElementById('eco-amount');
+  el.textContent=fR(eco);
+  el.className='eco-amount'+(eco<0?' neg':'');
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
 
-    const com_uf  = px_uf + nc_uf, com_up = px_up + nc_up;
-    const com_ef  = px_ef + nc_ef, com_ep = px_ep + nc_ep;
-    const com_tot = com_uf + com_up + com_ef + com_ep + demanda + outros;
+  document.getElementById('eco-pct').textContent=
+    pct.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'% de redução';
+  document.getElementById('eco-kwh').textContent=
+    ekwh.toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4})+' R$/kWh';
 
-    const economia = sem_tot - com_tot;
-    const eco_kwh  = kwh_total > 0 ? economia / kwh_total : 0;
-    const pct      = sem_tot > 0 ? economia / sem_tot * 100 : 0;
+  document.getElementById('val-sem').textContent=fR(sem);
+  document.getElementById('val-com').textContent=fR(com);
+  document.getElementById('bar-sem-val').textContent=fR(sem);
+  document.getElementById('bar-com-val').textContent=fR(com);
 
-    // ── UPDATE UI
-    const ev = document.getElementById('eco-value');
-    ev.textContent = fmtR(economia);
-    ev.classList.remove('pop');
-    void ev.offsetWidth;
-    ev.classList.add('pop');
+  const mx=sem||1;
+  document.getElementById('bar-sem').style.width='100%';
+  document.getElementById('bar-com').style.width=(Math.min(com/mx,1)*100).toFixed(1)+'%';
 
-    document.getElementById('eco-kwh').textContent =
-      eco_kwh.toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4}) + ' R$/kWh';
-    document.getElementById('eco-pct').textContent =
-      pct.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}) + '%';
+  document.getElementById('proj-m').textContent=fR(eco);
+  document.getElementById('proj-s').textContent=fR(eco*6);
+  document.getElementById('proj-a').textContent=fR(eco*12);
 
-    document.getElementById('val-sem').textContent = fmtR(sem_tot);
-    document.getElementById('val-com').textContent = fmtR(com_tot);
-
-    const maxB = sem_tot || 1;
-    document.getElementById('bar-sem').style.width = '100%';
-    document.getElementById('bar-com').style.width = (Math.min(com_tot/maxB,1)*100).toFixed(1)+'%';
-
-    document.getElementById('proj-m').textContent = fmtR(economia);
-    document.getElementById('proj-s').textContent = fmtR(economia * 6);
-    document.getElementById('proj-a').textContent = fmtR(economia * 12);
-
-    // Table
-    const rows = [
-      { label:'TUSD', fp_s:sem_uf, fp_c:com_uf, p_s:sem_up, p_c:com_up },
-      { label:'TE',   fp_s:sem_ef, fp_c:com_ef, p_s:sem_ep, p_c:com_ep },
-    ];
-
-    let html = '';
-    for (const r of rows) {
-      const d1 = r.fp_s - r.fp_c, d2 = r.p_s - r.p_c;
-      const teal = 'color:var(--teal-dark);font-weight:900';
-      html += `
-        <tr>
-          <td>${r.label} <span class="tag tag-fp">FP</span></td>
-          <td>${fmtS(r.fp_s)}</td>
-          <td>${fmtS(r.fp_c)}</td>
-          <td style="${teal}">${fmtS(d1)}</td>
-        </tr>
-        <tr>
-          <td>${r.label} <span class="tag tag-p">P</span></td>
-          <td>${fmtS(r.p_s)}</td>
-          <td>${fmtS(r.p_c)}</td>
-          <td style="${teal}">${fmtS(d2)}</td>
-        </tr>`;
-    }
-    html += `
+  /* Table */
+  const rows=[
+    {lbl:'TUSD', fps:sufp, fpc:cufp, fpd:eufp, ps:sup,  pc:cup,  pd:eup  },
+    {lbl:'TE',   fps:sefp, fpc:cefp, fpd:eefp, ps:sep,  pc:cep,  pd:eep  },
+  ];
+  let html='';
+  for(const r of rows){
+    html+=`
       <tr>
-        <td>Demanda</td><td>${fmtS(demanda)}</td><td>${fmtS(demanda)}</td>
-        <td style="color:var(--muted2)">–</td>
+        <td>${r.lbl} <span class="badge fp">FP</span></td>
+        <td>${fS(r.fps)}</td><td>${fS(r.fpc)}</td>
+        <td style="${gc}">${fS(r.fpd)}</td>
       </tr>
       <tr>
-        <td>Outros</td><td>${fmtS(outros)}</td><td>${fmtS(outros)}</td>
-        <td style="color:var(--muted2)">–</td>
-      </tr>
-      <tr class="tbl-total">
-        <td>Total</td>
-        <td>${fmtS(sem_tot)}</td>
-        <td>${fmtS(com_tot)}</td>
-        <td style="color:var(--teal-dark)">${fmtS(economia)}</td>
+        <td>${r.lbl} <span class="badge pp">P</span></td>
+        <td>${fS(r.ps)}</td><td>${fS(r.pc)}</td>
+        <td style="${gc}">${fS(r.pd)}</td>
       </tr>`;
-
-    document.getElementById('tbl-body').innerHTML = html;
   }
+  html+=`
+    <tr>
+      <td>Demanda</td>
+      <td>${fS(dem)}</td><td>${fS(dem)}</td>
+      <td style="color:var(--muted)">–</td>
+    </tr>
+    <tr class="total-row">
+      <td>Total</td>
+      <td>${fS(sem)}</td><td>${fS(com)}</td>
+      <td style="${gc}">${fS(eco)}</td>
+    </tr>`;
+  document.getElementById('tbl-body').innerHTML=html;
+}
 
-  document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', calc));
-  calc();
+function toggleAdv(btn){
+  const open=btn.getAttribute('aria-expanded')==='true';
+  btn.setAttribute('aria-expanded',String(!open));
+  document.getElementById('adv-panel').classList.toggle('open',!open);
+}
+
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+calc();
 </script>
 </body>
 </html>
