@@ -3,985 +3,719 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Simulador MMGD · Nextron Energia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Poppins:wght@500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<title>Simulador de Economia · MMGD · Nextron Energia</title>
 <style>
-/* ── DESIGN SYSTEM TOKENS ─────────────────────────────── */
-:root {
-  /* Brand palette */
-  --brand:       #37E1C2;
-  --teal:        #22C1C1;
-  --teal-mid:    #188C8C;
-  --teal-dark:   #0F5757;
-  /* Semantic */
-  --success:     #3BD89B;
-  --error:       #F86060;
-  --warning:     #FFD55D;
-  /* Neutral */
-  --text:        #0F5757;
-  --body:        #313131;
-  --muted:       #6F9A9A;
-  --white:       #FCFCFC;
-  --page-bg:     #F7F5F2;
-  --divider:     #F2F2F2;
-  --accent-bg:   #DAEFEF;
-  --card-bg:     #FFFFFF;
-  --border:      #E4EDED;
-  /* Gradients */
-  --grad-primary: linear-gradient(135deg, #22C1C1 0%, #188C8C 100%);
-  --grad-secondary: linear-gradient(93deg, #188C8C 10.91%, #0F5757 86.43%);
-  /* Radius */
-  --r-sm: 10px;
-  --r-md: 12px;
-  --r-lg: 20px;
-  /* Shadow */
-  --shadow-xs: 0 1px 3px rgba(15,87,87,.06);
-  --shadow-sm: 0 2px 10px rgba(15,87,87,.08);
-  --shadow-md: 0 6px 24px rgba(15,87,87,.12);
-  --shadow-lg: 0 12px 48px rgba(15,87,87,.18);
-  /* Typography */
-  --font-head: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --t: .18s cubic-bezier(.4,0,.2,1);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: var(--font-body);
-  background: var(--page-bg);
-  color: var(--body);
-  min-height: 100vh;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* ── NAV ─────────────────────────────────────────────────── */
-nav {
-  background: var(--teal-dark);
-  height: 64px;
-  padding: 0 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 16px rgba(15,87,87,.35);
-}
-
-/* ── LOGO ──────────────────────────────────────────────────
-   Comfortaa = fonte arredondada idêntica ao logo real.
-   "o" substituído por círculo teal com raio branco interno.
-   "energia" alinhado à DIREITA, abaixo — exatamente como o PNG.
-───────────────────────────────────────────────────────── */
-.logo {
-  text-decoration: none;
-  user-select: none;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-end; /* "energia" fica à direita */
-  line-height: 1;
-  gap: 2px;
-}
-
-.logo-wordmark {
-  display: flex;
-  align-items: center;
-  line-height: 1;
-}
-
-.logo-word {
-  font-family: 'Comfortaa', 'Nunito', var(--font-head);
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--brand);
-  letter-spacing: 0px;
-  line-height: 1;
-}
-
-/* O círculo teal com raio interno = o "o" do logo */
-.logo-o {
-  width: 31px;
-  height: 31px;
-  background: var(--brand);
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin: 0 0px;
-  position: relative;
-  top: 0px;
-}
-
-.logo-o svg {
-  width: 15px;
-  height: 17px;
-  display: block;
-}
-
-/* "energia" — menor, peso leve, alinhado à direita */
-.logo-tag {
-  font-family: 'Comfortaa', 'Nunito', var(--font-head);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--brand);
-  letter-spacing: 0.5px;
-  line-height: 1;
-  opacity: .9;
-  margin-right: 2px;
-}
-
-.nav-badge {
-  font-family: var(--font-head);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--brand);
-  background: rgba(55,225,194,.1);
-  border: 1px solid rgba(55,225,194,.22);
-  padding: 5px 14px;
-  border-radius: 30px;
-  letter-spacing: .3px;
-}
-
-/* ── PAGE LAYOUT ────────────────────────────────────────── */
-.page {
-  max-width: 1060px;
-  margin: 0 auto;
-  padding: 36px 24px 96px;
-  display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 20px;
-  align-items: start;
-}
-
-@media (max-width: 860px) {
-  .page { grid-template-columns: 1fr; padding: 20px 16px 64px; }
-  nav { padding: 0 20px; }
-}
-
-/* ── SECTION LABEL ──────────────────────────────────────── */
-.sec-label {
-  font-family: var(--font-head);
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  color: var(--muted);
-  margin-bottom: 14px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-/* Left border accent — signature Nextron card pattern */
-.sec-label::before {
-  content: '';
-  width: 3px;
-  height: 13px;
-  background: var(--teal);
-  border-radius: 2px;
-  flex-shrink: 0;
-}
-
-/* ── CARDS ───────────────────────────────────────────────── */
-.card {
-  background: var(--card-bg);
-  border-radius: var(--r-lg);
-  border: 1px solid var(--border);
-  padding: 22px 22px 20px;
-  box-shadow: var(--shadow-xs);
-}
-
-.card + .card { margin-top: 14px; }
-
-/* ── FORM FIELDS ─────────────────────────────────────────── */
-.field { margin-bottom: 11px; }
-.field:last-child { margin-bottom: 0; }
-
-.field label {
-  display: block;
-  font-family: var(--font-head);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--muted);
-  margin-bottom: 5px;
-}
-
-.input-box { position: relative; }
-
-.input-box input,
-.sel-box select {
-  width: 100%;
-  background: var(--page-bg);
-  border: 1.5px solid var(--border);
-  border-radius: var(--r-sm);
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 600;
-  padding: 10px 40px 10px 13px;
-  outline: none;
-  appearance: none;
-  transition: border-color var(--t), background var(--t), box-shadow var(--t);
-}
-
-.input-box input:focus,
-.sel-box select:focus {
-  border-color: var(--teal);
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(34,193,193,.14);
-}
-
-.input-unit {
-  position: absolute;
-  right: 12px; top: 50%;
-  transform: translateY(-50%);
-  font-family: var(--font-head);
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--muted);
-  pointer-events: none;
-}
-
-.sel-box { position: relative; }
-.sel-box::after {
-  content: '▾';
-  position: absolute;
-  right: 12px; top: 50%;
-  transform: translateY(-50%);
-  color: var(--muted);
-  pointer-events: none;
-  font-size: 12px;
-}
-.sel-box select { padding-right: 32px; }
-
-.field-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-/* ── ADVANCED ACCORDION ─────────────────────────────────── */
-.adv-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-family: var(--font-head);
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--muted);
-  letter-spacing: .6px;
-  text-transform: uppercase;
-  padding: 12px 0 4px;
-  width: 100%;
-  text-align: left;
-  transition: color var(--t);
-}
-.adv-btn:hover { color: var(--teal); }
-
-.adv-btn .arr {
-  width: 16px; height: 16px;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 8px;
-  transition: transform var(--t);
-  flex-shrink: 0;
-}
-.adv-btn[aria-expanded="true"] .arr { transform: rotate(180deg); }
-
-.adv-panel { display: none; padding-top: 8px; }
-.adv-panel.open { display: block; }
-
-/* ── RESULTS ─────────────────────────────────────────────── */
-.results { display: flex; flex-direction: column; gap: 14px; }
-
-/* ── HERO ECONOMY CARD ───────────────────────────────────── */
-.eco-card {
-  background: var(--teal-dark);
-  border-radius: var(--r-lg);
-  padding: 36px 28px 30px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
-}
-
-/* Radial glow */
-.eco-card::before {
-  content: '';
-  position: absolute;
-  width: 320px; height: 200px;
-  top: -80px; left: 50%;
-  transform: translateX(-50%);
-  background: radial-gradient(ellipse, rgba(34,193,193,.22) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-/* Subtle brand gradient bar at top */
-.eco-card::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-  background: var(--grad-primary);
-}
-
-.eco-label {
-  font-family: var(--font-head);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--teal);
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-}
-
-.eco-amount {
-  font-family: var(--font-head);
-  font-size: 58px;
-  font-weight: 800;
-  color: var(--white);
-  letter-spacing: -2.5px;
-  line-height: 1;
-  margin-bottom: 7px;
-}
-
-.eco-amount.neg { color: var(--error); }
-
-.eco-sub {
-  font-family: var(--font-body);
-  font-size: 12px;
-  color: rgba(252,252,252,.4);
-  margin-bottom: 22px;
-}
-
-.chips {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.chip {
-  font-family: var(--font-head);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 5px 13px;
-  border-radius: 20px;
-  background: rgba(55,225,194,.14);
-  border: 1px solid rgba(55,225,194,.28);
-  color: var(--brand);
-}
-
-.chip.primary {
-  background: var(--grad-primary);
-  border-color: transparent;
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(34,193,193,.35);
-}
-
-/* ── STATS ───────────────────────────────────────────────── */
-.stats-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.stat {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  padding: 16px 14px;
-  text-align: center;
-  box-shadow: var(--shadow-xs);
-  /* Left border accent */
-  border-left: 4px solid var(--border);
-  transition: border-left-color var(--t);
-}
-
-.stat.sem { border-left-color: var(--error); }
-.stat.com { border-left-color: var(--success); }
-
-.stat-label {
-  font-family: var(--font-head);
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .8px;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-
-.stat-val {
-  font-family: var(--font-head);
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: -.3px;
-}
-
-.stat.sem .stat-val { color: #C05A1F; }
-.stat.com .stat-val { color: var(--teal-mid); }
-
-/* ── COMPARISON BARS ─────────────────────────────────────── */
-.cmp-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 20px;
-  box-shadow: var(--shadow-xs);
-}
-
-.cmp-row { margin-bottom: 14px; }
-.cmp-row:last-child { margin-bottom: 0; }
-
-.cmp-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 8px;
-}
-
-.cmp-name {
-  font-family: var(--font-head);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.cmp-val {
-  font-family: var(--font-head);
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.bar-bg { height: 7px; background: var(--divider); border-radius: 10px; overflow: hidden; }
-.bar-fill { height: 100%; border-radius: 10px; transition: width .55s cubic-bezier(.4,0,.2,1); }
-.bar-sem { background: linear-gradient(90deg, #FB923C, #EF4444); }
-.bar-com { background: var(--grad-primary); }
-
-/* ── TABLE ───────────────────────────────────────────────── */
-.tbl-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 20px;
-  box-shadow: var(--shadow-xs);
-  overflow-x: auto;
-}
-
-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-
-thead th {
-  font-family: var(--font-head);
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .8px;
-  color: var(--muted);
-  text-align: left;
-  padding: 0 6px 10px;
-  border-bottom: 1.5px solid var(--divider);
-}
-thead th:not(:first-child) { text-align: right; }
-
-tbody td {
-  font-family: var(--font-body);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--body);
-  padding: 9px 6px;
-  border-bottom: 1px solid var(--divider);
-}
-tbody td:not(:first-child) {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-tbody tr:last-child td { border-bottom: none; }
-
-.total-row td {
-  font-family: var(--font-head) !important;
-  font-weight: 700 !important;
-  font-size: 13px !important;
-  color: var(--text) !important;
-  border-top: 2px solid var(--divider);
-  border-bottom: none !important;
-  padding-top: 11px;
-}
-
-.badge {
-  display: inline-block;
-  font-family: var(--font-head);
-  font-size: 9px;
-  font-weight: 700;
-  padding: 1px 5px;
-  border-radius: 5px;
-  margin-left: 4px;
-  vertical-align: middle;
-}
-.fp { background: #EFF6FF; color: #2563EB; }
-.pp { background: #FFF7ED; color: #C2410C; }
-
-/* ── PROJECTIONS ─────────────────────────────────────────── */
-.proj-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 10px;
-}
-
-.proj-cell {
-  background: var(--accent-bg);
-  border-radius: var(--r-md);
-  padding: 15px 10px;
-  text-align: center;
-}
-
-.proj-period {
-  font-family: var(--font-head);
-  font-size: 9.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .8px;
-  color: var(--teal-mid);
-  margin-bottom: 6px;
-}
-
-.proj-val {
-  font-family: var(--font-head);
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--teal-dark);
-  letter-spacing: -.3px;
-}
-
-/* ── NOTE ────────────────────────────────────────────────── */
-.note {
-  background: #FFFBEB;
-  border: 1px solid #FDE68A;
-  border-radius: var(--r-sm);
-  padding: 12px 14px;
-  font-family: var(--font-body);
-  font-size: 11.5px;
-  color: #92400E;
-  line-height: 1.6;
-}
-
-/* ── FOOTER ─────────────────────────────────────────────── */
-footer {
-  background: var(--teal-dark);
-  padding: 18px 24px;
-  text-align: center;
-  font-family: var(--font-body);
-  font-size: 11.5px;
-  color: rgba(252,252,252,.35);
-}
-footer strong { color: var(--brand); font-weight: 600; }
-
-/* ── ANIMATION ───────────────────────────────────────────── */
-@keyframes pop {
-  0%   { transform: scale(1); }
-  45%  { transform: scale(1.04); }
-  100% { transform: scale(1); }
-}
-.pop { animation: pop .2s ease; }
+  :root {
+    --teal:    #0F5757;
+    --teal2:   #0d4a4a;
+    --teal-lt: #e6f2f2;
+    --teal-md: #c0dede;
+    --green:   #1e6b3c;
+    --green-lt:#e4f5ec;
+    --green-md:#a8dbb9;
+    --gray1:   #f4f6f8;
+    --gray2:   #e8ecef;
+    --gray3:   #c8cfd7;
+    --text:    #1a1a2e;
+    --muted:   #5a6270;
+    --white:   #ffffff;
+    --radius:  12px;
+    --shadow:  0 2px 16px rgba(15,87,87,.09);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(160deg, #e6f2f2 0%, #f4f6f8 60%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--teal);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.22);
+  }
+  .logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .logo-icon {
+    width:34px; height:34px; border-radius:8px;
+    background:var(--white); display:flex; align-items:center; justify-content:center;
+  }
+  .logo-icon svg { width:22px; height:22px; }
+  .logo-text { color:var(--white); font-weight:700; font-size:15.5px; letter-spacing:-.2px; }
+  .nav-right { color:rgba(255,255,255,.7); font-size:12px; }
+
+  /* HERO SECTION */
+  .page-hero {
+    background: var(--teal);
+    padding: 36px 32px 80px;
+    text-align: center;
+    color: var(--white);
+  }
+  .page-hero h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+  .page-hero p { font-size: 14px; opacity: .8; max-width: 500px; margin: 0 auto; }
+
+  /* MAIN CARD (pulls up over hero) */
+  .main-wrap {
+    max-width: 860px;
+    margin: -52px auto 48px;
+    padding: 0 16px;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 28px rgba(15,87,87,.13);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .card-header {
+    background: var(--teal);
+    color: var(--white);
+    padding: 13px 22px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing:.4px;
+    text-transform: uppercase;
+  }
+  .card-body { padding: 22px; }
+
+  /* INPUTS */
+  .fields-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .fields-grid.cols3 { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:600px){
+    .fields-grid, .fields-grid.cols3 { grid-template-columns:1fr; }
+  }
+  .field { }
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    margin-bottom: 6px;
+  }
+  select, input[type=number] {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--gray3);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--white);
+    outline: none;
+    transition: border .15s, box-shadow .15s;
+  }
+  select:focus, input:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(15,87,87,.10);
+  }
+  .input-wrap { display:flex; }
+  .input-wrap input { border-radius: 8px 0 0 8px; border-right:none; }
+  .unit {
+    padding: 11px 13px;
+    background: var(--gray2);
+    border: 1.5px solid var(--gray3);
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+    white-space: nowrap;
+    display:flex; align-items:center;
+  }
+
+  .divider { height:1px; background:var(--gray2); margin:18px 0; }
+
+  /* ADV TOGGLE */
+  .adv-btn {
+    background:none; border:none; color:var(--teal); font-size:12.5px;
+    cursor:pointer; font-weight:700; padding:6px 0;
+    display:flex; align-items:center; gap:5px;
+  }
+  .adv-body { display:none; margin-top:12px; }
+  .adv-body.open { display:block; }
+
+  /* RESULTS */
+  .result-hero {
+    background: linear-gradient(135deg, var(--teal) 0%, #145e5e 100%);
+    border-radius: var(--radius);
+    padding: 28px 28px 22px;
+    color: var(--white);
+    margin-bottom: 20px;
+    box-shadow: 0 4px 22px rgba(15,87,87,.22);
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .rh-main {}
+  .rh-label { font-size: 11px; opacity:.75; text-transform:uppercase; letter-spacing:.6px; margin-bottom:4px; }
+  .rh-amount { font-size: 48px; font-weight: 800; line-height:1; }
+  .rh-period { font-size: 13px; opacity:.8; margin-top:6px; }
+  .rh-tags { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+  .rh-tag {
+    background: rgba(255,255,255,.18);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .rh-side { text-align:right; }
+  .rh-side .rh-label { text-align:right; }
+  .rh-year { font-size: 28px; font-weight: 700; }
+
+  /* KPI row */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  @media(max-width:540px){ .kpi-row { grid-template-columns:1fr 1fr; } }
+  .kpi {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 16px;
+    text-align: center;
+    border-top: 3px solid var(--teal);
+  }
+  .kpi.green { border-top-color: var(--green); }
+  .kpi .k-label { font-size:10.5px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); margin-bottom:6px; font-weight:700; }
+  .kpi .k-val { font-size: 22px; font-weight: 800; color: var(--teal); }
+  .kpi.green .k-val { color: var(--green); }
+  .kpi .k-sub { font-size: 11px; color: var(--muted); margin-top:3px; }
+
+  /* COMPARATIVO */
+  .comp-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .comp-title { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); margin-bottom:18px; }
+  .comp-row { display:flex; align-items:center; gap:14px; margin-bottom:12px; }
+  .comp-lbl { font-size:13px; font-weight:700; width:100px; flex-shrink:0; }
+  .bar-bg { flex:1; background:var(--gray2); border-radius:8px; height:36px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:8px; display:flex; align-items:center; padding:0 14px;
+              font-size:13px; font-weight:700; color:var(--white); min-width:60px;
+              transition: width .5s cubic-bezier(.4,0,.2,1); }
+  .bar-fill.sem { background: linear-gradient(90deg,#5a7a8a,#7a9aaa); }
+  .bar-fill.com { background: linear-gradient(90deg, var(--teal), #1a7070); }
+  .comp-amt { font-size:13.5px; font-weight:800; width:90px; text-align:right; flex-shrink:0; }
+  .comp-diff {
+    text-align:center; padding:12px 18px; border-radius:8px; margin-top:6px;
+    background:var(--green-lt); border:1.5px solid var(--green-md);
+    color:var(--green); font-size:13px; font-weight:700;
+  }
+
+  /* DETALHAMENTO */
+  .detail-wrap { overflow:hidden; border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:20px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  thead tr { background:var(--teal); }
+  th { padding:11px 16px; text-align:left; color:var(--white); font-size:11px; text-transform:uppercase; letter-spacing:.4px; font-weight:700; }
+  td { padding:11px 16px; border-bottom:1px solid var(--gray2); }
+  tbody tr:last-child td { border-bottom:none; font-weight:800; background:var(--teal-lt); }
+  tbody tr:nth-child(odd):not(:last-child) { background:var(--gray1); }
+  .disc { color:var(--green); font-weight:700; }
+  .nodesc { color:var(--muted); }
+
+  /* PROJEÇÃO */
+  .proj-grid {
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-bottom:20px;
+  }
+  @media(max-width:500px){ .proj-grid { grid-template-columns:1fr; } }
+  .proj-item {
+    background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:20px 16px; text-align:center; position:relative; overflow:hidden;
+  }
+  .proj-item::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background: linear-gradient(90deg, var(--teal), var(--green));
+  }
+  .proj-item .p-lbl { font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); font-weight:700; margin-bottom:8px; }
+  .proj-item .p-val { font-size:26px; font-weight:800; color:var(--teal); }
+  .proj-item .p-sub { font-size:11px; color:var(--muted); margin-top:4px; }
+
+  /* TARIFA CARD */
+  .tarifa-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .tar-item {
+    border-radius:8px; padding:14px 16px;
+    background:var(--gray1); border:1.5px solid var(--gray2);
+  }
+  .tar-item .t-lbl { font-size:10px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); font-weight:700; margin-bottom:4px; }
+  .tar-item .t-val { font-size:18px; font-weight:800; color:var(--text); }
+  .tar-item .t-sub { font-size:11px; color:var(--muted); margin-top:2px; }
+
+  /* NOTA */
+  .nota {
+    background:var(--gray1); border-radius:8px; padding:14px 18px;
+    font-size:11.5px; color:var(--muted); line-height:1.6;
+    border:1px solid var(--gray2);
+  }
+
+  /* ELIG BADGE */
+  .elig {
+    display:inline-flex; align-items:center; gap:7px;
+    padding:7px 16px; border-radius:20px; font-size:12.5px; font-weight:700;
+    margin-bottom:14px;
+  }
+  .elig.ok { background:var(--green-lt); color:var(--green); border:1.5px solid var(--green-md); }
+  .elig.warn { background:#fff8e1; color:#7a5800; border:1.5px solid #ffe082; }
+  .elig.bad { background:#ffebee; color:#b71c1c; border:1.5px solid #ffcdd2; }
+
+  footer {
+    text-align:center; padding:24px 16px;
+    color:var(--muted); font-size:11.5px; line-height:1.8;
+  }
+  footer strong { color:var(--teal); }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
   <a class="logo" href="#">
-    <div class="logo-wordmark">
-      <span class="logo-word">nextr</span>
-      <!--
-        O "o" do logo Nextron: círculo teal com raio branco interno.
-        Raio com forma de "Z" diagonal — idêntico ao logo oficial.
-      -->
-      <span class="logo-o">
-        <!--
-          Raio idêntico ao logo oficial: diagonal, com cabeça larga
-          e ponta estreita, levemente inclinado da direita p/ esquerda
-        -->
-        <svg viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M11 1.5L4 10.5H8.5L5 18.5L14 9.5H9.5L11 1.5Z"
-                fill="white" opacity="0.92"/>
-        </svg>
-      </span>
-      <span class="logo-word">n</span>
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0F5757" stroke-width="2.2">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      </svg>
     </div>
-    <span class="logo-tag">energia</span>
+    <span class="logo-text">nextron energia</span>
   </a>
-  <span class="nav-badge">MMGD · Grupo A</span>
+  <span class="nav-right">Simulador de Economia · Grupo A · MMGD</span>
 </nav>
 
-<!-- MAIN -->
-<div class="page">
+<div class="page-hero">
+  <h1>Quanto você vai economizar?</h1>
+  <p>Simule agora sua economia mensal com energia solar via geração distribuída, sem trocar de distribuidora.</p>
+</div>
 
-  <!-- LEFT COL: INPUTS -->
-  <div>
+<div class="main-wrap">
 
-    <!-- Perfil de Consumo -->
-    <div class="card">
-      <div class="sec-label">Perfil de Consumo</div>
+  <!-- INPUTS -->
+  <div class="card">
+    <div class="card-header">Dados do seu consumo</div>
+    <div class="card-body">
 
-      <div class="field">
-        <label>Distribuidora / Subgrupo</label>
-        <div class="sel-box">
-          <select id="grupo">
-            <option value="A3V">CELESC · A3 Verde</option>
-            <option value="A3A">CELESC · A3 Azul</option>
-            <option value="A4V">CELESC · A4 Verde</option>
-            <option value="A4A">CELESC · A4 Azul</option>
+      <div class="fields-grid" style="margin-bottom:14px;">
+        <div class="field" style="grid-column:1/-1;">
+          <label>Distribuidora</label>
+          <select id="dist">
+            <option value="copel">Copel · Subgrupo A4</option>
+            <option value="celesc">Celesc · Subgrupo A4</option>
+            <option value="energisa_ms">Energisa MS · Subgrupo A4</option>
+            <option value="equatorial_go" selected>Equatorial GO · Subgrupo A4</option>
           </select>
         </div>
       </div>
 
-      <div class="field-row">
+      <div class="fields-grid cols3">
         <div class="field">
           <label>Consumo Fora Ponta</label>
-          <div class="input-box">
-            <input type="number" id="kwh_fp" value="20000" min="0"/>
-            <span class="input-unit">kWh</span>
+          <div class="input-wrap">
+            <input type="number" id="kwh_fp" value="94269" min="0"/>
+            <div class="unit">kWh</div>
           </div>
         </div>
         <div class="field">
           <label>Consumo Ponta</label>
-          <div class="input-box">
-            <input type="number" id="kwh_p" value="5000" min="0"/>
-            <span class="input-unit">kWh</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="field">
-        <label>Demanda contratada</label>
-        <div class="input-box">
-          <input type="number" id="demanda" value="2000" min="0"/>
-          <span class="input-unit">R$</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Condições Nextron -->
-    <div class="card">
-      <div class="sec-label">Condições Nextron</div>
-
-      <div class="field">
-        <label>Modalidade de Compensação</label>
-        <div class="sel-box">
-          <select id="modalidade">
-            <option value="ACR">ACR — Auto Consumo Remoto</option>
-            <option value="GC">GC — Geração Compartilhada</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="field-row">
-        <div class="field">
-          <label>Desconto Fora Ponta</label>
-          <div class="input-box">
-            <input type="number" id="desc_fp" value="10" min="0" max="100" step="0.1"/>
-            <span class="input-unit">%</span>
+          <div class="input-wrap">
+            <input type="number" id="kwh_p" value="10950" min="0"/>
+            <div class="unit">kWh</div>
           </div>
         </div>
         <div class="field">
-          <label>Desconto Ponta</label>
-          <div class="input-box">
-            <input type="number" id="desc_p" value="15" min="0" max="100" step="0.1"/>
-            <span class="input-unit">%</span>
+          <label>Demanda contratada</label>
+          <div class="input-wrap">
+            <input type="number" id="demanda" value="100" min="0"/>
+            <div class="unit">kW</div>
           </div>
         </div>
       </div>
 
-      <!-- Advanced accordion -->
-      <button class="adv-btn" onclick="toggleAdv(this)" aria-expanded="false">
-        <span class="arr">▾</span>
-        Parâmetros avançados
-      </button>
-      <div class="adv-panel" id="adv-panel">
-        <div class="field-row" style="margin-top:4px">
-          <div class="field">
-            <label>ICMS</label>
-            <div class="input-box">
-              <input type="number" id="icms" value="17" min="0" max="100" step="0.01"/>
-              <span class="input-unit">%</span>
+      <div class="divider"></div>
+
+      <div class="field">
+        <label>Desconto</label>
+        <div class="input-wrap">
+          <input type="number" id="desc" value="15" min="0" max="50" step="0.5"/>
+          <div class="unit">%</div>
+        </div>
+        <div id="desc-hint" style="font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5;"></div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <button class="adv-btn" onclick="toggleAdv()">
+          <span id="adv-arr">▾</span> Parâmetros avançados
+        </button>
+        <div class="adv-body" id="adv-body">
+          <div class="divider"></div>
+            <div class="fields-grid cols3" style="margin-top:10px;">
+            <div class="field">
+              <label>ICMS (automático)</label>
+              <div class="input-wrap">
+                <input type="number" id="icms_disp" readonly style="background:var(--gray1);color:var(--muted)"/>
+                <div class="unit">%</div>
+              </div>
             </div>
-          </div>
-          <div class="field">
-            <label>PIS/COFINS</label>
-            <div class="input-box">
-              <input type="number" id="pis" value="4.5722" min="0" max="100" step="0.0001"/>
-              <span class="input-unit">%</span>
+            <div class="field">
+              <label>PIS/COFINS (automático)</label>
+              <div class="input-wrap">
+                <input type="number" id="pis_disp" readonly style="background:var(--gray1);color:var(--muted)"/>
+                <div class="unit">%</div>
+              </div>
+            </div>
+            <div class="field">
+              <label>Proporção ponta (calculada)</label>
+              <div class="input-wrap">
+                <input type="number" id="prop_disp" readonly style="background:var(--gray1);color:var(--muted)"/>
+                <div class="unit">%</div>
+              </div>
             </div>
           </div>
         </div>
-        <div class="field">
-          <label>Bandeira tarifária</label>
-          <div class="input-box">
-            <input type="number" id="bandeira" value="0" min="0" step="0.001"/>
-            <span class="input-unit">R$/kWh</span>
-          </div>
-        </div>
       </div>
-    </div>
 
+    </div>
   </div>
 
-  <!-- RIGHT COL: RESULTS -->
-  <div class="results">
-
-    <!-- Hero card -->
-    <div class="eco-card">
-      <div class="eco-label">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="#22C1C1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        Desconto estimado ao cliente
-      </div>
-      <div class="eco-amount" id="eco-amount">R$ –</div>
-      <div class="eco-sub">economia bruta mensal</div>
-      <div class="chips">
-        <span class="chip primary" id="eco-pct">– % de redução</span>
-        <span class="chip" id="eco-kwh">– R$/kWh</span>
-      </div>
-    </div>
-
-    <!-- Sem / Com -->
-    <div class="stats-row">
-      <div class="stat sem">
-        <div class="stat-label">Sem Nextron</div>
-        <div class="stat-val" id="val-sem">–</div>
-      </div>
-      <div class="stat com">
-        <div class="stat-label">Com Nextron</div>
-        <div class="stat-val" id="val-com">–</div>
-      </div>
-    </div>
-
-    <!-- Comparison -->
-    <div class="cmp-card">
-      <div class="sec-label">Comparativo mensal</div>
-      <div class="cmp-row">
-        <div class="cmp-top">
-          <span class="cmp-name">Sem Nextron</span>
-          <span class="cmp-val" id="bar-sem-val">–</span>
-        </div>
-        <div class="bar-bg"><div class="bar-fill bar-sem" id="bar-sem" style="width:100%"></div></div>
-      </div>
-      <div class="cmp-row">
-        <div class="cmp-top">
-          <span class="cmp-name">Com Nextron</span>
-          <span class="cmp-val" id="bar-com-val">–</span>
-        </div>
-        <div class="bar-bg"><div class="bar-fill bar-com" id="bar-com" style="width:0%"></div></div>
-      </div>
-    </div>
-
-    <!-- Breakdown -->
-    <div class="tbl-card">
-      <div class="sec-label">Detalhamento</div>
-      <table>
-        <thead>
-          <tr>
-            <th>Componente</th>
-            <th>Sem Nextron</th>
-            <th>Com Nextron</th>
-            <th>Desconto</th>
-          </tr>
-        </thead>
-        <tbody id="tbl-body"></tbody>
-      </table>
-    </div>
-
-    <!-- Projections -->
-    <div class="cmp-card">
-      <div class="sec-label">Projeção de economia</div>
-      <div class="proj-grid">
-        <div class="proj-cell">
-          <div class="proj-period">Mensal</div>
-          <div class="proj-val" id="proj-m">–</div>
-        </div>
-        <div class="proj-cell">
-          <div class="proj-period">Semestral</div>
-          <div class="proj-val" id="proj-s">–</div>
-        </div>
-        <div class="proj-cell">
-          <div class="proj-period">Anual</div>
-          <div class="proj-val" id="proj-a">–</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Note -->
-    <div class="note">
-      ⚠️ <strong>Simulação estimada.</strong> Valores baseados nas tarifas CELESC vigentes (ANEEL). Demanda contratada não é compensada pela geração distribuída. Bandeira tarifária sujeita a alteração mensal.
-    </div>
-
+  <!-- RESULTADO: SEM SIMULAÇÃO -->
+  <div id="no-result" style="text-align:center;padding:32px;color:var(--muted);font-size:14px;display:none;">
+    Preencha os campos acima para ver a simulação.
   </div>
+
+  <!-- RESULTADO HERO -->
+  <div class="result-hero" id="res-hero">
+    <div class="rh-main">
+      <div class="rh-label">Economia estimada por mês</div>
+      <div class="rh-amount" id="rh-amount">R$ –</div>
+      <div class="rh-period">economia bruta mensal na conta de energia</div>
+      <div class="rh-tags" id="rh-tags"></div>
+    </div>
+    <div class="rh-side">
+      <div class="rh-label">Economia anual estimada</div>
+      <div class="rh-year" id="rh-year">R$ –</div>
+      <div style="font-size:11px;opacity:.7;margin-top:4px;">projeção de 12 meses</div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="k-label">Redução na conta</div>
+      <div class="k-val" id="kpi-pct">–</div>
+      <div class="k-sub">sobre a parcela compensável</div>
+    </div>
+    <div class="kpi green">
+      <div class="k-label">Tarifa efetiva com Nextron</div>
+      <div class="k-val" id="kpi-tar">–</div>
+      <div class="k-sub">R$/kWh médio ponderado</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Sem Nextron</div>
+      <div class="k-val" id="kpi-sem">–</div>
+      <div class="k-sub">R$/kWh médio ponderado</div>
+    </div>
+  </div>
+
+  <!-- ELEGIBILIDADE -->
+  <div class="card">
+    <div class="card-header">Status da proposta</div>
+    <div class="card-body" id="elig-body"></div>
+  </div>
+
+  <!-- COMPARATIVO -->
+  <div class="comp-card">
+    <div class="comp-title">Comparativo mensal — custo de energia compensável</div>
+    <div class="comp-row">
+      <div class="comp-lbl">Sem Nextron</div>
+      <div class="bar-bg"><div class="bar-fill sem" id="bar-sem" style="width:100%">–</div></div>
+      <div class="comp-amt" id="amt-sem">–</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-lbl">Com Nextron</div>
+      <div class="bar-bg"><div class="bar-fill com" id="bar-com" style="width:0%">–</div></div>
+      <div class="comp-amt" id="amt-com">–</div>
+    </div>
+    <div class="comp-diff" id="comp-diff">–</div>
+  </div>
+
+  <!-- DETALHAMENTO -->
+  <div class="detail-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Componente</th>
+          <th>Sem Nextron</th>
+          <th>Com Nextron</th>
+          <th>Sua Economia</th>
+        </tr>
+      </thead>
+      <tbody id="det-body"></tbody>
+    </table>
+  </div>
+
+  <!-- TARIFA POR POSTO -->
+  <div class="card">
+    <div class="card-header">Tarifa compensável por posto (referência)</div>
+    <div class="card-body">
+      <div class="tarifa-grid" id="tar-grid"></div>
+      <p style="font-size:11.5px;color:var(--muted);line-height:1.6;">
+        A tarifa compensável (ACR) é o valor de crédito aplicado à sua conta pela energia solar injetada na rede.
+        Os descontos Nextron são aplicados sobre essa tarifa. A demanda contratada não é compensada pela geração distribuída.
+      </p>
+    </div>
+  </div>
+
+  <!-- PROJEÇÃO -->
+  <div class="proj-grid">
+    <div class="proj-item">
+      <div class="p-lbl">Mensal</div>
+      <div class="p-val" id="proj-m">–</div>
+      <div class="p-sub">economia estimada</div>
+    </div>
+    <div class="proj-item">
+      <div class="p-lbl">Semestral</div>
+      <div class="p-val" id="proj-s">–</div>
+      <div class="p-sub">projeção 6 meses</div>
+    </div>
+    <div class="proj-item">
+      <div class="p-lbl">Anual</div>
+      <div class="p-val" id="proj-a">–</div>
+      <div class="p-sub">projeção 12 meses</div>
+    </div>
+  </div>
+
+  <!-- NOTA -->
+  <div class="nota">
+    ⚠️ <strong>Simulação estimada.</strong>
+    Valores calculados com base nas tarifas compensáveis (ACR) vigentes conforme resolucões homologatórias ANEEL
+    (Copel REH 3.472 jun/25 · Celesc REH 3.511 ago/25 · Energisa MS REH 3.582 abr/26 · Equatorial GO REH 3.544 out/25).
+    A economia real depende do perfil de consumo, bandeira tarifária vigente e condições contratuais definitivas.
+    Apenas Modalidade Verde A4 — operação via SCEE (Sistema de Compensação de Energia Elétrica).
+  </div>
+
 </div>
 
 <footer>
-  Nextron Energia &nbsp;·&nbsp; <strong>nextronenergia.com.br</strong> &nbsp;·&nbsp; Simulador MMGD Grupo A
+  <strong>Nextron Energia</strong> · nextronenergia.com.br · Simulador MMGD Grupo A<br>
+  Tarifas REH ANEEL 2025/2026 · Modalidade Verde A4 · Auto Consumo Remoto
 </footer>
 
 <script>
-const TARIFAS = {
-  A3V: { tusd_fp:106.86, tusd_p:998.00, te_fp:286.47, te_p:456.91 },
-  A3A: { tusd_fp:106.86, tusd_p:106.86, te_fp:286.47, te_p:456.91 },
-  A4V: { tusd_fp:106.86, tusd_p:998.00, te_fp:286.47, te_p:456.91 },
-  A4A: { tusd_fp:106.86, tusd_p:106.86, te_fp:286.47, te_p:456.91 },
+const DIST = {
+  copel: {
+    nome: "Copel", subgrupo: "A4 Verde",
+    resolucao: "REH Nº 3.472 — 17/06/2025",
+    acr_fp: 0.40699, acr_p: 1.7480,
+    gc_b: 0.64242, dem: 20.78,
+    icms: 19.0, pis: 7.02,
+  },
+  celesc: {
+    nome: "Celesc", subgrupo: "A4 Verde",
+    resolucao: "REH Nº 3.511 — 19/08/2025",
+    acr_fp: 0.50275, acr_p: 1.9439,
+    gc_b: 0.69568, dem: 18.09,
+    icms: 17.0, pis: 1.98,
+  },
+  energisa_ms: {
+    nome: "Energisa MS", subgrupo: "A4 Verde",
+    resolucao: "REH Nº 3.582 — 22/04/2026",
+    acr_fp: 0.59790, acr_p: 2.9190,
+    gc_b: 0.87810, dem: 35.79,
+    icms: 17.0, pis: 2.25,
+  },
+  equatorial_go: {
+    nome: "Equatorial GO", subgrupo: "A4 Verde",
+    resolucao: "REH Nº 3.544 — 21/10/2025",
+    acr_fp: 0.57250, acr_p: 2.7030,
+    gc_b: 1.10573, dem: 26.08,
+    icms: 19.0, pis: 2.21,
+  },
 };
 
-/*
-  Tabela de flags de compensação de impostos por modalidade.
-  ACR: TUSD compensa apenas ICMS (pis_flag=1, icms_flag=0)
-       TE   compensa ICMS + PIS (pis_flag=1, icms_flag=1)
-  GC : sem compensação — crédito na tarifa base (todos flags=0)
+function r(v,d=2){ return v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function fmt(v,d=2){ return "R$ " + r(v,d); }
+function pct(v,d=1){ return (v*100).toFixed(d) + "%"; }
 
-  Fórmula: comp_tariff = base / (1 - icms×pis_flag) / (1 - pis×icms_flag)
-  (os nomes de flag seguem a nomenclatura da planilha ANEEL)
-*/
-const COMP_FLAGS = {
-  ACR: {
-    pis_flag:  { tusd_fp:1, tusd_p:1, te_fp:1, te_p:1 },
-    icms_flag: { tusd_fp:0, tusd_p:0, te_fp:1, te_p:1 },
-  },
-  GC: {
-    pis_flag:  { tusd_fp:0, tusd_p:0, te_fp:0, te_p:0 },
-    icms_flag: { tusd_fp:0, tusd_p:0, te_fp:0, te_p:0 },
-  },
-};
+function toggleAdv(){
+  const b = document.getElementById("adv-body");
+  const a = document.getElementById("adv-arr");
+  b.classList.toggle("open");
+  a.textContent = b.classList.contains("open") ? "▴" : "▾";
+}
 
-const n  = id => +document.getElementById(id).value || 0;
-const R2 = v  => v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const fR = v  => isNaN(v) ? '–' : 'R$ '+R2(Math.abs(v));
-const fS = v  => isNaN(v) ? '–' : 'R$ '+R2(v);
-const gc = `color:#188C8C;font-family:'Poppins',sans-serif;font-weight:700`;
+function calc(){
+  const dk   = document.getElementById("dist").value;
+  const d    = DIST[dk];
+  const kwh_fp = +document.getElementById("kwh_fp").value || 0;
+  const kwh_p  = +document.getElementById("kwh_p").value  || 0;
+  const kw_dem = +document.getElementById("demanda").value || 0;
 
-function calc() {
-  const gr    = document.getElementById('grupo').value;
-  const modal = document.getElementById('modalidade').value; // 'ACR' | 'GC'
-  const kfp   = n('kwh_fp'), kp = n('kwh_p');
-  const dem   = n('demanda');
-  const dfp   = n('desc_fp')/100, dp = n('desc_p')/100;
-  const icms  = n('icms')/100, pis = n('pis')/100;
-  const band  = n('bandeira');
-  const t     = TARIFAS[gr];
-  const fl    = COMP_FLAGS[modal];
+  // Desconto único aplicado igualmente em Ponta e Fora Ponta
+  const desc_eff  = (+document.getElementById("desc").value || 0) / 100;
+  const kwh_tot   = kwh_fp + kwh_p;
+  const prop_p    = kwh_tot > 0 ? kwh_p / kwh_tot : 0;
+  const desc_fp   = desc_eff;
+  const desc_p    = desc_eff;
+  const desc_prop = desc_eff;
 
-  const tuf=t.tusd_fp/1000, tup=t.tusd_p/1000;
-  const tef=t.te_fp/1000,   tep=t.te_p/1000;
+  document.getElementById("desc-hint").innerHTML =
+    `Desconto aplicado em Ponta e Fora Ponta: <strong>${(desc_eff*100).toFixed(1)}%</strong>`;
+  document.getElementById("icms_disp").value  = d.icms.toFixed(2);
+  document.getElementById("pis_disp").value   = d.pis.toFixed(2);
+  document.getElementById("prop_disp").value  = (prop_p * 100).toFixed(1);
 
-  /* Tarifa cheia (gross-up total) — sempre usada no "Sem Nextron" */
-  const g = v => v/(1-icms)/(1-pis);
-  const tufG=g(tuf), tupG=g(tup), tefG=g(tef), tepG=g(tep), bgG=g(band);
+  // Custos
+  const custo_fp_sem  = kwh_fp * d.acr_fp;
+  const custo_p_sem   = kwh_p  * d.acr_p;
+  const custo_dem     = kw_dem * d.dem;
+  const custo_sem     = custo_fp_sem + custo_p_sem + custo_dem;
 
-  /* Tarifa compensada por componente:
-     comp = base / (1 - icms×pis_flag) / (1 - pis×icms_flag)
-     Na ACR: TUSD compensa só ICMS; TE compensa ICMS+PIS.
-     Na GC : todos flags=0 → comp = base (sem gross-up). */
-  const cmp = (base, pf, cf) => base / (1 - icms*pf) / (1 - pis*cf);
-  const ctuf = cmp(tuf, fl.pis_flag.tusd_fp, fl.icms_flag.tusd_fp);
-  const ctup = cmp(tup, fl.pis_flag.tusd_p,  fl.icms_flag.tusd_p);
-  const ctef = cmp(tef, fl.pis_flag.te_fp,   fl.icms_flag.te_fp);
-  const ctep = cmp(tep, fl.pis_flag.te_p,    fl.icms_flag.te_p);
+  const credito_fp    = kwh_fp * d.acr_fp * desc_fp;
+  const credito_p     = kwh_p  * d.acr_p  * desc_p;
+  const credito_tot   = credito_fp + credito_p;
 
-  /* Sem Nextron */
-  const sufp=kfp*tufG, sup=kp*tupG;
-  const sefp=kfp*(tefG+bgG), sep=kp*(tepG+bgG);
-  const sem=sufp+sup+sefp+sep+dem;
+  const custo_com     = custo_sem - credito_tot;
 
-  /* Economia = kWh × tarifa_compensada × desc */
-  const eufp=kfp*ctuf*dfp, eup=kp*ctup*dp;
-  const eefp=kfp*ctef*dfp, eep=kp*ctep*dp;
-  const eco=eufp+eup+eefp+eep;
+  // Tarifas médias (sem demanda)
+  const tar_sem = kwh_tot > 0 ? (custo_sem - custo_dem) / kwh_tot : 0;
+  const tar_com = kwh_tot > 0 ? (custo_com - custo_dem) / kwh_tot : 0;
+  const red_pct = (custo_sem - custo_dem) > 0 ? credito_tot / (custo_sem - custo_dem) : 0;
 
-  const com=sem-eco;
-  const sem_energia=sem-dem; /* base para % de redução: exclui demanda */
-  const pct=sem_energia>0?eco/sem_energia*100:0;
-  const ekwh=(kfp+kp)>0?eco/(kfp+kp):0;
+  // ── HERO ──
+  document.getElementById("rh-amount").textContent = fmt(credito_tot);
+  document.getElementById("rh-year").textContent   = fmt(credito_tot * 12);
+  document.getElementById("rh-tags").innerHTML = [
+    pct(red_pct) + " de redução",
+    fmt(tar_com, 4) + "/kWh",
+    r(kwh_tot, 0) + " kWh/mês",
+  ].map(t => `<span class="rh-tag">${t}</span>`).join("");
 
-  /* Com Nextron por componente */
-  const cufp=sufp-eufp, cup=sup-eup;
-  const cefp=sefp-eefp, cep=sep-eep;
+  // KPIs
+  document.getElementById("kpi-pct").textContent = pct(red_pct);
+  document.getElementById("kpi-tar").textContent = fmt(tar_com, 4);
+  document.getElementById("kpi-sem").textContent = fmt(tar_sem, 4);
 
-  /* ── UI updates */
-  const el=document.getElementById('eco-amount');
-  el.textContent=fR(eco);
-  el.className='eco-amount'+(eco<0?' neg':'');
-  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  // Comparativo
+  const maxVal = custo_sem;
+  document.getElementById("bar-sem").style.width = "100%";
+  document.getElementById("bar-sem").textContent = fmt(custo_sem);
+  document.getElementById("amt-sem").textContent = fmt(custo_sem);
+  const wCom = Math.max(8, (custo_com / maxVal) * 100);
+  document.getElementById("bar-com").style.width = wCom + "%";
+  document.getElementById("bar-com").textContent = fmt(custo_com);
+  document.getElementById("amt-com").textContent = fmt(custo_com);
+  document.getElementById("comp-diff").textContent =
+    "✅  Economia de " + fmt(credito_tot) + "/mês · " + pct(red_pct) + " de redução na parcela compensável";
 
-  document.getElementById('eco-pct').textContent=
-    pct.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'% de redução';
-  document.getElementById('eco-kwh').textContent=
-    ekwh.toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4})+' R$/kWh';
-
-  document.getElementById('val-sem').textContent=fR(sem);
-  document.getElementById('val-com').textContent=fR(com);
-  document.getElementById('bar-sem-val').textContent=fR(sem);
-  document.getElementById('bar-com-val').textContent=fR(com);
-
-  const mx=sem||1;
-  document.getElementById('bar-sem').style.width='100%';
-  document.getElementById('bar-com').style.width=(Math.min(com/mx,1)*100).toFixed(1)+'%';
-
-  document.getElementById('proj-m').textContent=fR(eco);
-  document.getElementById('proj-s').textContent=fR(eco*6);
-  document.getElementById('proj-a').textContent=fR(eco*12);
-
-  /* Table */
-  const rows=[
-    {lbl:'TUSD', fps:sufp, fpc:cufp, fpd:eufp, ps:sup,  pc:cup,  pd:eup  },
-    {lbl:'TE',   fps:sefp, fpc:cefp, fpd:eefp, ps:sep,  pc:cep,  pd:eep  },
+  // Detalhamento
+  const rows = [
+    ["Energia Fora Ponta", custo_fp_sem, custo_fp_sem - credito_fp, credito_fp],
+    ["Energia Ponta",      custo_p_sem,  custo_p_sem  - credito_p,  credito_p],
+    ["Demanda (" + kw_dem + " kW × R$ " + r(d.dem) + ")", custo_dem, custo_dem, 0],
+    ["TOTAL", custo_sem, custo_com, credito_tot],
   ];
-  let html='';
-  for(const r of rows){
-    html+=`
-      <tr>
-        <td>${r.lbl} <span class="badge fp">FP</span></td>
-        <td>${fS(r.fps)}</td><td>${fS(r.fpc)}</td>
-        <td style="${gc}">${fS(r.fpd)}</td>
-      </tr>
-      <tr>
-        <td>${r.lbl} <span class="badge pp">P</span></td>
-        <td>${fS(r.ps)}</td><td>${fS(r.pc)}</td>
-        <td style="${gc}">${fS(r.pd)}</td>
-      </tr>`;
-  }
-  html+=`
-    <tr>
-      <td>Demanda</td>
-      <td>${fS(dem)}</td><td>${fS(dem)}</td>
-      <td style="color:var(--muted)">–</td>
-    </tr>
-    <tr class="total-row">
-      <td>Total</td>
-      <td>${fS(sem)}</td><td>${fS(com)}</td>
-      <td style="${gc}">${fS(eco)}</td>
+  document.getElementById("det-body").innerHTML = rows.map((row, i) => {
+    const isTotal = i === rows.length - 1;
+    const bold = isTotal ? " style='font-weight:800'" : "";
+    const discClass = row[3] === 0 ? "nodesc" : "disc";
+    return `<tr>
+      <td${bold}>${row[0]}</td>
+      <td${bold}>${fmt(row[1])}</td>
+      <td${bold}>${fmt(row[2])}</td>
+      <td class="${discClass}"${bold}>${row[3] === 0 ? "—" : fmt(row[3])}</td>
     </tr>`;
-  document.getElementById('tbl-body').innerHTML=html;
+  }).join("");
+
+  // Tarifa por posto
+  document.getElementById("tar-grid").innerHTML = `
+    <div class="tar-item">
+      <div class="t-lbl">Tarifa ACR Fora Ponta</div>
+      <div class="t-val">${fmt(d.acr_fp, 5)}<span style="font-size:12px;font-weight:400;color:var(--muted)">/kWh</span></div>
+      <div class="t-sub">pré-desconto · compensável</div>
+    </div>
+    <div class="tar-item">
+      <div class="t-lbl">Tarifa ACR Ponta</div>
+      <div class="t-val">${fmt(d.acr_p, 4)}<span style="font-size:12px;font-weight:400;color:var(--muted)">/kWh</span></div>
+      <div class="t-sub">pré-desconto · compensável</div>
+    </div>
+    <div class="tar-item">
+      <div class="t-lbl">Tarifa pós-desc Fora Ponta</div>
+      <div class="t-val" style="color:var(--green)">${fmt(d.acr_fp*(1-desc_fp), 5)}<span style="font-size:12px;font-weight:400;color:var(--muted)">/kWh</span></div>
+      <div class="t-sub">com desconto de ${pct(desc_fp)}</div>
+    </div>
+    <div class="tar-item">
+      <div class="t-lbl">Tarifa pós-desc Ponta</div>
+      <div class="t-val" style="color:var(--green)">${fmt(d.acr_p*(1-desc_p), 4)}<span style="font-size:12px;font-weight:400;color:var(--muted)">/kWh</span></div>
+      <div class="t-sub">com desconto de ${pct(desc_p)}</div>
+    </div>
+  `;
+
+  // Projeção
+  document.getElementById("proj-m").textContent = fmt(credito_tot);
+  document.getElementById("proj-s").textContent = fmt(credito_tot * 6);
+  document.getElementById("proj-a").textContent = fmt(credito_tot * 12);
+
+  // Elegibilidade
+  const consumo_min = 3000;
+  const prop_min    = 0.05;
+  const prop_max    = 0.20;
+  const eq_go_min   = dk === "equatorial_go" && prop_p < 0.10;
+
+  let elig_cls = "ok", elig_msg = "✅ Perfil elegível para o produto Nextron MMGD";
+  if (kwh_tot < consumo_min) {
+    elig_cls = "bad";
+    elig_msg = "❌ Consumo total abaixo do mínimo de " + r(consumo_min, 0) + " kWh/mês";
+  } else if (eq_go_min) {
+    elig_cls = "warn";
+    elig_msg = "⚠️ Equatorial GO requer proporção mínima de 10% de consumo na ponta";
+  } else if (prop_p < prop_min) {
+    elig_cls = "warn";
+    elig_msg = "⚠️ Proporção de consumo na ponta abaixo do mínimo recomendado (5%)";
+  } else if (prop_p > prop_max) {
+    elig_cls = "warn";
+    elig_msg = "⚠️ Proporção de ponta acima de 20% — solicitar análise individualizada";
+  }
+
+  document.getElementById("elig-body").innerHTML = `
+    <div class="elig ${elig_cls}">${elig_msg}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:12.5px;color:var(--muted);line-height:1.7;">
+      <div>
+        <strong style="color:var(--text)">Distribuidora</strong><br>
+        ${d.nome} · ${d.subgrupo}<br>
+        <span style="font-size:11px">${d.resolucao}</span>
+      </div>
+      <div>
+        <strong style="color:var(--text)">Consumo total</strong><br>
+        ${r(kwh_tot, 0)} kWh/mês<br>
+        <span style="font-size:11px">${pct(prop_p)} na ponta</span>
+      </div>
+      <div>
+        <strong style="color:var(--text)">Demanda</strong><br>
+        ${kw_dem} kW · R$ ${r(d.dem)}/kW<br>
+        <span style="font-size:11px">ICMS ${d.icms}% · PIS/COFINS ${d.pis}%</span>
+      </div>
+    </div>
+  `;
 }
 
-function toggleAdv(btn){
-  const open=btn.getAttribute('aria-expanded')==='true';
-  btn.setAttribute('aria-expanded',String(!open));
-  document.getElementById('adv-panel').classList.toggle('open',!open);
-}
+["dist","kwh_fp","kwh_p","demanda","desc"]
+  .forEach(id => document.getElementById(id).addEventListener("input", calc));
 
-document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
 calc();
 </script>
 </body>
